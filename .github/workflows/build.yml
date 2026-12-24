@@ -32,9 +32,9 @@ jobs:
       - name: Validate mod descriptors
         shell: bash
         run: |
-          grep -Fx 'id=hello-vintage' examples/java-example/src/main/resources/META-INF/vintage.mod
-          grep -Fx 'main=example.HelloVintageMod' examples/java-example/src/main/resources/META-INF/vintage.mod
-          grep -Fx 'permissions=events,input' examples/java-example/src/main/resources/META-INF/vintage.mod
+          grep -F '"id": "hello-vintage"' examples/java-example/src/main/resources/pack.mcmeta
+          grep -F '"main": "example.HelloVintageMod"' examples/java-example/src/main/resources/pack.mcmeta
+          grep -F '"permissions": ["events", "input"]' examples/java-example/src/main/resources/pack.mcmeta
           grep -Fx 'id=hello-js' examples/javascript-example/hello.js.properties
 
       - name: Package JavaScript example
@@ -76,4 +76,4 @@ jobs:
             echo "Mod JAR must not bundle Vintage API or implementation classes." >&2
             exit 1
           fi
-          grep -Fx 'META-INF/vintage.mod' /tmp/hello-vintage-contents.txt
+          grep -Fx 'pack.mcmeta' /tmp/hello-vintage-contents.txt
