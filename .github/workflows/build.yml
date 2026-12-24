@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 8
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '8'
@@ -35,7 +35,7 @@ jobs:
           zip -q ../../build/hello-vintage-javascript.zip hello.js hello.js.properties README.md
 
       - name: Upload example artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vintage-sdk-examples
           path: |
@@ -47,10 +47,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 8
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '8'
@@ -70,7 +70,7 @@ jobs:
           grep -Fx 'META-INF/vintage.mod' /tmp/hello-vintage-contents.txt
 
       - name: Upload Java example
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vintage-java-example
           path: examples/java-example/target/hello-vintage-1.0.0-SNAPSHOT.jar
