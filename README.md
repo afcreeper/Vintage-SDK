@@ -40,4 +40,9 @@ The JavaScript example is a script plus a sibling `.js.properties` descriptor, n
 - [Permissions](docs/permissions.md)
 - [Troubleshooting](docs/troubleshooting.md)
 
+## Licensing
+
+- Source code and example code: [MIT License](LICENSE).
+- Documentation: [CC BY 4.0](docs/LICENSE.md).
+
 Documentation reflects the checked Vintage implementation and its tests, not a promise of live-game compatibility. The upstream wiki URL was not available during this setup; no wiki claims were assumed.
