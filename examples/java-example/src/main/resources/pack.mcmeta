@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 1,
+    "description": "Demonstrates a Java entry point, event listeners, and a keybind."
+  },
+  "mod": {
+    "id": "hello-vintage",
+    "name": "Hello Vintage",
+    "version": "1.0.0",
+    "main": "example.HelloVintageMod",
+    "permissions": ["events", "input"],
+    "depends": []
+  }
+}
