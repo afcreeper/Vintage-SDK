@@ -29,13 +29,13 @@ jobs:
       - name: Validate JavaScript example syntax
         run: node --check examples/javascript-example/hello.js
 
-      - name: Validate mod descriptor
+      - name: Validate mod descriptors
         shell: bash
         run: |
           grep -Fx 'id=hello-vintage' examples/java-example/src/main/resources/META-INF/vintage.mod
           grep -Fx 'main=example.HelloVintageMod' examples/java-example/src/main/resources/META-INF/vintage.mod
           grep -Fx 'permissions=events,input' examples/java-example/src/main/resources/META-INF/vintage.mod
-          grep -Fx 'id=hello-vintage-js' examples/javascript-example/hello.js.properties
+          grep -Fx 'id=hello-js' examples/javascript-example/hello.js.properties
 
       - name: Package JavaScript example
         run: |
@@ -72,7 +72,7 @@ jobs:
         shell: bash
         run: |
           jar tf examples/java-example/target/hello-vintage-1.0.0-SNAPSHOT.jar > /tmp/hello-vintage-contents.txt
-          if grep -Eq '^vintage/(api|loader)/.*\\.class$' /tmp/hello-vintage-contents.txt; then
+          if grep -Eq '^vintage/(api|loader)/.*\.class$' /tmp/hello-vintage-contents.txt; then
             echo "Mod JAR must not bundle Vintage API or implementation classes." >&2
             exit 1
           fi
