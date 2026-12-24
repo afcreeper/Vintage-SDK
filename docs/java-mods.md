@@ -21,6 +21,6 @@ public final class ExampleMod implements VintageMod {
 }
 ```
 
-Declare `events,input` in `META-INF/vintage.mod`, use Java 8-compatible bytecode, and depend on `dev.afcreeper:vintage-loader:1.0.0` with `provided` scope. The artifact is not currently public to anonymous Maven clients; the code sample can only be compiled after that distribution is fixed.
+Declare the required capabilities in the `permissions` array in the root `pack.mcmeta` file, use Java 8-compatible bytecode, and depend on `dev.afcreeper:vintage-loader:1.0.0` with `provided` scope. The artifact is not currently public to anonymous Maven clients; the code sample can only be compiled after that distribution is fixed.
 
 Do not import `vintage.loader.*`. Do not bundle the compile-time dependency. See the complete [Java example](../examples/java-example/).
